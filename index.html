@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포켓몬스터 W 퀴즈</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Home Button -->
+    <div id="homeBtn" class="home-btn" style="display: none;">🏠</div>
+
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <h1>포켓몬스터 W<br>누굴까요?</h1>
+            <div class="shadow-container">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+                    class="pokemon-img hidden" alt="Pokemon">
+            </div>
+            <button class="btn" onclick="game.start()">게임 시작</button>
+            <button class="btn btn-secondary" onclick="game.showPokedex()">도감 보기</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <h2>누구의 그림자일까?</h2>
+            <div class="shadow-container">
+                <img id="quizImage" src="" class="pokemon-img hidden" alt="Quiz Pokemon">
+            </div>
+            <div class="hint-box">
+                <p>💡 힌트:<br><span id="quizHint"></span></p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="answerInput" placeholder="포켓몬 이름을 입력해!"
+                    onkeyup="if(event.key === 'Enter') game.checkAnswer()">
+                <button class="btn" style="width: auto; padding: 10px 20px;" onclick="game.checkAnswer()">정답!</button>
+            </div>
+            <!-- Wrong Answer Controls (Hidden by default) -->
+            <div id="wrongControls" style="display: none; width: 100%; gap: 10px; margin-top: 10px;">
+                <button class="btn btn-secondary" onclick="game.retry()"
+                    style="background: #FFCB05; color: #3B4CCA; font-size: 1.2rem;">다시 도전</button>
+                <button class="btn" onclick="game.giveUp()"
+                    style="background: #FF6B6B; color: white; font-size: 1.2rem;">정답 확인</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen">
+            <h2 class="result-title">정답입니다!</h2>
+            <div class="shadow-container">
+                <img id="resultImage" src="" class="pokemon-img" alt="Result Pokemon">
+            </div>
+            <h3 id="resultName" style="font-size: 2rem; color: var(--primary-blue);"></h3>
+            <p id="resultDesc" style="margin-bottom: 20px;"></p>
+
+            <div style="width: 100%; text-align: left;">
+                <h4 style="color: #666;">진화 과정:</h4>
+                <div id="evolutionChain" class="evolution-chain">
+                    <!-- Evolution items will be injected here -->
+                </div>
+            </div>
+
+            <button id="collectBtn" class="btn btn-secondary" onclick="game.nextPokemon()">도감에 저장하고 다음으로!</button>
+            <button class="btn" onclick="game.toHome()">홈으로</button>
+        </div>
+
+        <!-- Pokedex Screen -->
+        <div id="pokedexScreen" class="screen">
+            <h2>나의 포켓몬 도감</h2>
+            <p id="pokedexCount" style="margin-bottom: 10px;"></p>
+            <div id="pokedexGrid" class="pokedex-grid">
+                <!-- Grid items injected here -->
+            </div>
+            <button class="btn" onclick="game.toHome()">돌아가기</button>
+            <button class="btn btn-secondary" onclick="game.resetPokedex()"
+                style="font-size: 1rem; padding: 10px; margin-top: 20px; background: #ff6b6b; color: white;">도감
+                초기화</button>
+        </div>
+    </div>
+
+    <!-- Fireworks Canvas for later logic if needed, or simple CSS placeholder -->
+    <canvas id="confetti" class="confetti"></canvas>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
